@@ -1,32 +1,31 @@
+🌐 **English** | [Português (BR)](README.pt-br.md) | [Français](README.fr.md)
+
 # CasaNews
 
-## 1. Description du projet
+## 1. Project Description
 
-    CasaNews est une application web permettant aux utilisateurs de consulter des actualités,
-    de rechercher des articles, de créer et gérer leurs propres articles et de sauvegarder
-    des articles dans leurs favoris.
+    CasaNews is a web application that allows users to browse news, search for articles, create and manage their own articles, and save articles to their favorites.
 
-    L'application est basée sur une architecture client-serveur avec un front-end en HTML,
-    CSS et JavaScript Vanilla et un back-end développé avec Node.js et Express.js.
+    The application is built on a client-server architecture with a front-end in HTML, CSS, and Vanilla JavaScript, and a back-end developed with Node.js and Express.js.
 
 ---
 
-## 2. Technologies utilisées
+## 2. Online Deployment
 
-    Une version du projet est déployée sur un serveur AlwaysData et est accessible en ligne :
+    A live version of the project is deployed on an AlwaysData server and accessible online:
 
-    Application en ligne : https://js-hepl.alwaysdata.net/
+    **Live Application:** https://js-hepl.alwaysdata.net/
 
-    La version en ligne permet de tester directement les fonctionnalités de l'application sans avoir à installer le projet localement.
+    The online version allows you to directly test the application's features without having to install the project locally.
 
 ---
 
-## 3. Technologies utilisées
+## 3. Technologies Used
 
    ### Frontend:
     - HTML5
     - CSS3
-    - JavaScript Vanilla
+    - Vanilla JavaScript
     - Bootstrap 5.3.3
 
    ### Backend:
@@ -39,34 +38,34 @@
    ### External API:
     - News API
 
-   ### Authentification:
+   ### Authentication:
     - JWT
     - bcryptjs
 
 ---
 
-## 4. Fonctionnalités
+## 4. Features
 
-    - Création de compte
-    - Connexion et déconnexion
-    - Authentification avec JWT
-    - Consultation des actualités
-    - Recherche d'actualités
-    - Création d'articles
-    - Consultation d'articles
-    - Modification d'articles
-    - Suppression d'articles
-    - Partage d'articles
-    - Gestion des articles favoris
-    - Ajout et modification de notes sur les favoris
-    - Gestion du profil utilisateur
-    - Modification du mot de passe
-    - Suppression du compte
-    - Interface responsive
+    - Account creation
+    - Login and logout
+    - Authentication with JWT
+    - News browsing
+    - News search
+    - Article creation
+    - Article viewing
+    - Article editing
+    - Article deletion
+    - Article sharing
+    - Favorite articles management
+    - Adding and editing notes on favorites
+    - User profile management
+    - Password change
+    - Account deletion
+    - Responsive interface
 
 ---
 
-## 5. Architecture du projet
+## 5. Project Architecture
 
     ```text
     project/
@@ -130,99 +129,101 @@
     │
     ├── css/
     │   └── style.css
-    │    │
+    │
     ├── server.js
     ├── README.md
-    └── TESTS.md
+    └── tests.md
     ```
-   ### Organisation du back-end
 
-    Le back-end est organisé en plusieurs couches afin de séparer les responsabilités :
+### Back-end Organization
 
-    - **Routes** : définissent les différentes routes de l'API.
-    - **Controllers** : gèrent les requêtes HTTP et les réponses.
-    - **Services** : contiennent la logique métier de l'application.
-    - **Repositories** : gèrent les interactions avec la base de données.
-    - **Middlewares** : gèrent notamment l'authentification et la gestion des erreurs.
-    - **Config** : contient la configuration de la base de données et le script de création du schéma.
+    The back-end is organized into several layers to separate responsibilities:
 
-   ### Organisation du front-end
+    - **Routes**: define the various API endpoints.
+    - **Controllers**: handle HTTP requests and responses.
+    - **Services**: contain the application's business logic.
+    - **Repositories**: manage database interactions.
+    - **Middlewares**: handle authentication and error management.
+    - **Config**: contains database configuration and the schema creation script.
 
-    Le front-end est organisé en trois parties principales :
+### Front-end Organization
 
-    - **public/** : contient les pages HTML de l'application.
-    - **js/** : contient la logique JavaScript des différentes fonctionnalités.
-    - **css/** : contient les styles de l'application.
+    The front-end is organized into three main parts:
 
-    Cette organisation permet de séparer l'interface utilisateur, la logique applicative et l'API.
+    - **public/**: contains the application's HTML pages.
+    - **js/**: contains the JavaScript logic for the various features.
+    - **css/**: contains the application's styles.
+
+    This structure separates the user interface, application logic, and API.
 
 ---
 
 ## 6. Installation
 
-   ### Prérequis
+   ### Prerequisites
 
-    Pour exécuter le projet, il faut installer :
+    To run the project, you need to install:
 
     - Node.js
     - npm
     - MySQL
 
-   ### Installation du projet
+   ### Project Setup
 
-    Cloner le dépôt GitHub :
-
-    ```bash
-    git clone [URL_DU_DEPOT_GITHUB]
-    ```
-
-    Entrer dans le dossier du projet :
+    Clone the GitHub repository:
 
     ```bash
-    cd projet-seconde-session-backend-group-f
+    git clone [GITHUB_REPOSITORY_URL]
     ```
 
-    Installer les dépendances :
+    Enter the project directory:
+
+    ```bash
+    cd casa-news
+    ```
+
+    Install dependencies:
 
     ```bash
     npm install
     ```
+
 ---
 
-## 7. Configuration de la base de données
+## 7. Database Configuration
 
-    Le projet utilise une base de données MySQL pour stocker les utilisateurs, les articles et les favoris.
+    The project uses a MySQL database to store users, articles, and favorites.
 
-    Le script de création de la structure de la base de données se trouve dans :
+    The database structure creation script is located at:
 
     ```text
     config/schema.sql
     ```
 
-    Pour créer la base de données localement :
+    To create the database locally:
 
-    1. Créer une base de données MySQL.
-    2. Ouvrir le fichier `config/schema.sql`.
-    3. Exécuter son contenu dans MySQL ou dans phpMyAdmin.
-    4. Le script crée les tables nécessaires ainsi que leurs relations.
+    1. Create a MySQL database.
+    2. Open the `config/schema.sql` file.
+    3. Run its contents in MySQL or phpMyAdmin.
+    4. The script creates the necessary tables along with their relationships.
 
-    Le script contient notamment les tables :
+    The script includes the following tables:
 
     - `users`
     - `articles`
     - `favorites`
 
-    Les relations entre les tables sont également définies dans le script, notamment les clés étrangères reliant les articles et les favoris aux utilisateurs.
+    Relationships between tables are also defined in the script, including foreign keys linking articles and favorites to users.
 
 ---
 
-## 8. Variables d'environnement
+## 8. Environment Variables
 
-    Le projet utilise un fichier `.env` pour stocker les informations de configuration et les données sensibles.
+    The project uses a `.env` file to store configuration details and sensitive data.
 
-    Créer un fichier `.env` dans le dossier du back-end avec les variables suivantes :
+    Create a `.env` file in the back-end directory with the following variables:
 
-    .env
+    ```env
     PORT=3000
     DB_HOST= xxx
     DB_USER= xxx
@@ -230,22 +231,23 @@
     DB_NAME= xxx
     JWT_SECRET= xxx
     NEWS_API_KEY= xxx
+    ```
 
-    Les valeurs doivent être remplacées par les informations correspondant à l'environnement local.
+    Replace the values with the information corresponding to your local environment.
 
 ---
 
-## 9. Lancement du projet
+## 9. Running the Project
 
-    Lancer le serveur avec :
+    Start the server with:
 
     ```bash
     npm start
     ```
 
-    Une fois le serveur démarré, ouvrir l'application dans le navigateur à l'adresse indiquée par le serveur.
+    Once the server is running, open the application in your browser at the address indicated by the server.
 
-    Par défaut, l'application est accessible à :
+    By default, the application is accessible at:
 
     ```text
     http://localhost:3000
@@ -253,65 +255,65 @@
 
 ---
 
-## 10. Utilisation
+## 10. Usage
 
-   ### Créer un compte
-    - Ouvrir la page d'inscription ;
-    - Entrer un nom, une adresse e-mail et un mot de passe ;
-    - Valider le formulaire ;
-    - Le compte est créé et l'utilisateur est authentifié.
+   ### Create an Account
+    - Open the registration page;
+    - Enter a name, email address, and password;
+    - Submit the form;
+    - The account is created and the user is authenticated.
 
-   ### Se connecter
-    - Ouvrir la page de connexion ;
-    - Entrer les identifiants ;
-    - Valider le formulaire ;
-    - L'utilisateur est authentifié et peut accéder aux fonctionnalités privées.
-    
-   ### Gérer ses articles
-    Après connexion :
-    - Ouvrir la page « Mes articles » ;
-    - Créer un nouvel article ;
-    - Consulter les détails de l'article ;
-    - Modifier l'article si nécessaire ;
-    - Partager ou ne plus partager l'article ;
-    - Supprimer l'article.
-    
-   ### Gérer les favoris
-    Depuis les actualités :
-    - Sélectionner une actualité ;
-    - Ajouter l'article aux favoris ;
-    - Ouvrir la page « Mes favoris » ;
-    - Ajouter ou modifier une note ;
-    - Supprimer un favori si nécessaire.
-    
-   ### Rechercher des actualités
-    Depuis la page d'accueil :
-    - Consulter les actualités disponibles ;
-    - Entrer un mot-clé dans la recherche ;
-    - Valider la recherche ;
-    - Les actualités correspondant au mot-clé sont affichées.
-    
-   ### Gérer son profil
-    Depuis la page de profil, l'utilisateur peut :
-    - consulter ses informations personnelles ;
-    - modifier son nom ;
-    - modifier son adresse e-mail ;
-    - modifier son mot de passe ;
-    - supprimer son compte.
+   ### Log In
+    - Open the login page;
+    - Enter your credentials;
+    - Submit the form;
+    - The user is authenticated and can access private features.
+
+   ### Manage Your Articles
+    After logging in:
+    - Open the "My Articles" page;
+    - Create a new article;
+    - View article details;
+    - Edit the article if needed;
+    - Share or unshare the article;
+    - Delete the article.
+
+   ### Manage Favorites
+    From the news feed:
+    - Select a news item;
+    - Add the article to favorites;
+    - Open the "My Favorites" page;
+    - Add or edit a note;
+    - Remove a favorite if needed.
+
+   ### Search News
+    From the home page:
+    - Browse available news;
+    - Enter a keyword in the search bar;
+    - Submit the search;
+    - News matching the keyword will be displayed.
+
+   ### Manage Your Profile
+    From the profile page, the user can:
+    - view personal information;
+    - change their name;
+    - change their email address;
+    - change their password;
+    - delete their account.
 
 ---
 
 ## 11. Tests
 
-    Les tests fonctionnels manuels du projet sont documentés dans le fichier [`tests.md`](tests.md).
+    The project's manual functional tests are documented in the [`tests.md`](tests.md) file.
 
-    Ce fichier contient les scénarios de test réalisés pour vérifier notamment :
+    This file contains the test scenarios carried out to verify:
 
-    - l'authentification ;
-    - les autorisations ;
-    - les opérations CRUD ;
-    - la gestion des articles ;
-    - la gestion des favoris ;
-    - la gestion du profil utilisateur ;
-    - la récupération des actualités ;
-    - les opérations sur la base de données.
+    - authentication;
+    - authorizations;
+    - CRUD operations;
+    - article management;
+    - favorites management;
+    - user profile management;
+    - news retrieval;
+    - database operations.
